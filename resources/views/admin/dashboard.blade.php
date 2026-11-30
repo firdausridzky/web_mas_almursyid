@@ -33,7 +33,7 @@
     <main class="flex-1 p-6 md:p-8">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold text-slate-900">Dashboard Pengelola</h1>
-            <a href="#" class="bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-emerald-900">
+            <a href="/admin/berita/form" class="bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-emerald-900">
                 + Tambah Berita
             </a>
         </div>
@@ -75,7 +75,7 @@
                             <td class="px-5 py-3 font-medium text-slate-900">Judul Berita Sekolah {{ $i }}</td>
                             <td class="px-5 py-3 text-slate-500">30 Nov 2026</td>
                             <td class="px-5 py-3 text-right space-x-2">
-                                <a href="#" class="text-amber-600 font-semibold hover:underline">Edit</a>
+                                <a href="/" class="text-amber-600 font-semibold hover:underline">Edit</a>
                                 <button type="button" class="text-red-600 font-semibold hover:underline">Hapus</button>
                             </td>
                         </tr>

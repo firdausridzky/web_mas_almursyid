@@ -25,3 +25,7 @@ Route::get('/berita/1', function () {
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 });
+
+Route::get('/admin/berita/form', function () {
+    return view('admin.berita-form');
+});

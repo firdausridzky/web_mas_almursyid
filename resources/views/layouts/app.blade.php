@@ -19,7 +19,7 @@
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
                 <a href="/" class="hover:text-emerald-200 transition">Beranda</a>
                 <a href="/profil" class="hover:text-emerald-200 transition">Profil</a>
-                <a href="#berita" class="hover:text-emerald-200 transition">Berita</a>
+                <a href="/berita" class="hover:text-emerald-200 transition">Berita</a>
                 <a href="/login" class="bg-white text-emerald-900 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-100 transition">
                     Login
                 </a>
@@ -35,7 +35,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-emerald-800 px-4 pb-4 space-y-2 text-sm">
             <a href="/" class="block py-2 border-b border-emerald-700">Beranda</a>
             <a href="/profil" class="block py-2 border-b border-emerald-700">Profil</a>
-            <a href="#berita" class="block py-2 border-b border-emerald-700">Berita</a>
+            <a href="/berita" class="block py-2 border-b border-emerald-700">Berita</a>
             <a href="/login" class="block py-2 font-semibold text-emerald-200">Login</a>
         </div>
     </header>

@@ -13,3 +13,15 @@ Route::get('/profil', function () {
 Route::get('/login', function () {
     return view('auth.login');
 });
+
+Route::get('/berita', function () {
+    return view('pages.berita');
+});
+
+Route::get('/berita/1', function () {
+    return view('pages.berita-detail');
+});
+
+Route::get('/admin/dashboard', function () {
+    return view('admin.dashboard');
+});

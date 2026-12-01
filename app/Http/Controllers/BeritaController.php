@@ -34,23 +34,21 @@ class BeritaController extends Controller
     {
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:255'],
-            'ringkasan' => ['nullable', 'string', 'max:500'],
             'konten' => ['required', 'string'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        $gambarPath = null;
+        $imagePath = null;
         if ($request->hasFile('gambar')) {
-            $gambarPath = $request->file('gambar')->store('berita', 'public');
+            $imagePath = $request->file('gambar')->store('berita', 'public');
         }
 
         Post::create([
             'user_id' => $request->user()->id,
-            'judul' => $validated['judul'],
+            'title' => $validated['judul'],
             'slug' => Str::slug($validated['judul']) . '-' . Str::lower(Str::random(5)),
-            'ringkasan' => $validated['ringkasan'] ?? Str::limit(strip_tags($validated['konten']), 150),
-            'konten' => $validated['konten'],
-            'gambar' => $gambarPath,
+            'content' => $validated['konten'],
+            'image' => $imagePath,
         ]);
 
         return redirect('/admin/dashboard')->with('success', 'Berita berhasil ditambahkan.');
@@ -65,22 +63,20 @@ class BeritaController extends Controller
     {
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:255'],
-            'ringkasan' => ['nullable', 'string', 'max:500'],
             'konten' => ['required', 'string'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $data = [
-            'judul' => $validated['judul'],
-            'ringkasan' => $validated['ringkasan'] ?? Str::limit(strip_tags($validated['konten']), 150),
-            'konten' => $validated['konten'],
+            'title' => $validated['judul'],
+            'content' => $validated['konten'],
         ];
 
         if ($request->hasFile('gambar')) {
-            if ($post->gambar) {
-                Storage::disk('public')->delete($post->gambar);
+            if ($post->image) {
+                Storage::disk('public')->delete($post->image);
             }
-            $data['gambar'] = $request->file('gambar')->store('berita', 'public');
+            $data['image'] = $request->file('gambar')->store('berita', 'public');
         }
 
         $post->update($data);
@@ -90,8 +86,8 @@ class BeritaController extends Controller
 
     public function destroy(Post $post): RedirectResponse
     {
-        if ($post->gambar) {
-            Storage::disk('public')->delete($post->gambar);
+        if ($post->image) {
+            Storage::disk('public')->delete($post->image);
         }
 
         $post->delete();

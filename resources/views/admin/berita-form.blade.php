@@ -10,7 +10,7 @@
     <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-6">
             <h1 class="text-2xl font-bold text-slate-900">
-                {{ isset($berita) ? 'Edit Berita' : 'Tambah Berita' }}
+                {{ isset($post) ? 'Edit Berita' : 'Tambah Berita' }}
             </h1>
             <a href="/admin/dashboard" class="text-sm text-emerald-700 font-semibold hover:underline">← Kembali</a>
         </div>
@@ -26,39 +26,39 @@
         @endif
 
         <form
-            action="{{ isset($berita) ? '/admin/berita/' . $berita->id : '/admin/berita' }}"
+            action="{{ isset($post) ? '/admin/berita/' . $post->id : '/admin/berita' }}"
             method="POST"
             enctype="multipart/form-data"
             class="space-y-5"
         >
             @csrf
-            @if (isset($berita))
+            @if (isset($post))
                 @method('PUT')
             @endif
 
             <div>
-                <label for="title" class="block text-sm font-medium text-slate-700 mb-1">Judul Berita</label>
-                <input type="text" id="title" name="title" value="{{ old('title', $berita->title ?? '') }}" required
+                <label for="judul" class="block text-sm font-medium text-slate-700 mb-1">Judul Berita</label>
+                <input type="text" id="judul" name="judul" value="{{ old('judul', $post->judul ?? '') }}" required
                     class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                     placeholder="Contoh: Penerimaan Peserta Didik Baru MAS Al Mursyid">
             </div>
 
             <div>
-                <label for="image" class="block text-sm font-medium text-slate-700 mb-1">Gambar Utama</label>
-                @if (isset($berita) && $berita->image)
+                <label for="gambar" class="block text-sm font-medium text-slate-700 mb-1">Gambar Utama</label>
+                @if (isset($post) && $post->gambar)
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $berita->image) }}" alt="{{ $berita->title }}" class="h-28 rounded-lg object-cover border border-slate-200">
+                        <img src="{{ asset('storage/' . $post->gambar) }}" alt="{{ $post->judul }}" class="h-28 rounded-lg object-cover border border-slate-200">
                     </div>
                 @endif
-                <input type="file" id="image" name="image" accept="image/*"
+                <input type="file" id="gambar" name="gambar" accept="image/*"
                     class="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-semibold hover:file:bg-emerald-100">
             </div>
 
             <div>
-                <label for="content" class="block text-sm font-medium text-slate-700 mb-1">Isi Berita</label>
-                <textarea id="content" name="content" rows="6" required
+                <label for="konten" class="block text-sm font-medium text-slate-700 mb-1">Isi Berita</label>
+                <textarea id="konten" name="konten" rows="6" required
                     class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-                    placeholder="Tuliskan isi berita atau pengumuman lengkap di sini...">{{ old('content', $berita->content ?? '') }}</textarea>
+                    placeholder="Tuliskan isi berita atau pengumuman lengkap di sini...">{{ old('konten', $post->konten ?? '') }}</textarea>
             </div>
 
             <div class="flex justify-end gap-3 pt-2">
@@ -66,7 +66,7 @@
                     Batal
                 </a>
                 <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-900">
-                    {{ isset($berita) ? 'Perbarui Berita' : 'Simpan Berita' }}
+                    {{ isset($post) ? 'Perbarui Berita' : 'Simpan Berita' }}
                 </button>
             </div>
         </form>

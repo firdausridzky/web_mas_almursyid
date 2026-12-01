@@ -18,6 +18,16 @@ class BeritaController extends Controller
         return view('pages.berita', compact('beritas'));
     }
 
+    public function showPublik(string $slugOrId): View
+    {
+        $post = Post::with('user')
+            ->where('slug', $slugOrId)
+            ->orWhere('id', $slugOrId)
+            ->firstOrFail();
+
+        return view('pages.berita-detail', compact('post'));
+    }
+
     public function dashboard(): View
     {
         $beritas = Post::with('user')->latest()->get();
@@ -54,12 +64,12 @@ class BeritaController extends Controller
         return redirect('/admin/dashboard')->with('success', 'Berita berhasil ditambahkan.');
     }
 
-    public function edit(Post $post): View
+    public function edit(Post $berita): View
     {
-        return view('admin.berita-form', compact('post'));
+        return view('admin.berita-form', compact('berita'));
     }
 
-    public function update(Request $request, Post $post): RedirectResponse
+    public function update(Request $request, Post $berita): RedirectResponse
     {
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:255'],
@@ -73,24 +83,24 @@ class BeritaController extends Controller
         ];
 
         if ($request->hasFile('gambar')) {
-            if ($post->image) {
-                Storage::disk('public')->delete($post->image);
+            if ($berita->image) {
+                Storage::disk('public')->delete($berita->image);
             }
             $data['image'] = $request->file('gambar')->store('berita', 'public');
         }
 
-        $post->update($data);
+        $berita->update($data);
 
         return redirect('/admin/dashboard')->with('success', 'Berita berhasil diperbarui.');
     }
 
-    public function destroy(Post $post): RedirectResponse
+    public function destroy(Post $berita): RedirectResponse
     {
-        if ($post->image) {
-            Storage::disk('public')->delete($post->image);
+        if ($berita->image) {
+            Storage::disk('public')->delete($berita->image);
         }
 
-        $post->delete();
+        $berita->delete();
 
         return redirect('/admin/dashboard')->with('success', 'Berita berhasil dihapus.');
     }
